@@ -24,7 +24,11 @@ pip install pymupdf python-docx pillow
 
 ## 使用方法
 
-1. 将需要处理的图片和PDF文件放入 `data/workprint` 目录
+1. 首先创建数据目录（如果不存在）：
+   ```bash
+   mkdir -p data/workprint
+   ```
+2. 将需要处理的图片和PDF文件放入 `data/workprint` 目录
 2. 运行脚本：
    ```bash
    python WordAutoFormat.py
