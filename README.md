@@ -12,6 +12,12 @@
 
 ## 安装依赖
 
+### 方法1：使用requirements.txt（推荐）
+```bash
+pip install -r requirements.txt
+```
+
+### 方法2：手动安装
 ```bash
 pip install pymupdf python-docx pillow
 ```
