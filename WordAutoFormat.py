@@ -1,5 +1,6 @@
 import os
 import io
+import sys
 import fitz  # PyMuPDF 库，用于处理 PDF
 from docx import Document
 from docx.shared import Cm, Pt
@@ -7,17 +8,18 @@ from docx.enum.section import WD_ORIENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from PIL import Image
 
-def process_images_to_word(data_dir='./data/workprint', output_prefix='打印排版输出'):
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(errors='replace')
+
+def process_images_to_word(data_dir='./workprint', output_prefix='打印排版输出'):
     # ================= 配置区 =================
     A4_W, A4_H = 21.0, 29.7  # A4 纸张标准尺寸 (厘米)
     SAFE_MARGIN = 1.0        # 1厘米安全白边，防止打印机裁切
     BATCH_SIZE = 500         # 每 500 页自动分卷，防止 Word 内存崩溃
     # ==========================================
     
-    # 路径校验
-    if not os.path.exists(data_dir):
-        print(f"❌ 错误：找不到目录 '{data_dir}'，请确保路径存在且名字拼写正确。")
-        return
+    # 路径校验：目录不存在时自动创建
+    os.makedirs(data_dir, exist_ok=True)
 
     # 筛选支持的文件格式 (忽略大小写)
     exts = ('.jpg', '.jpeg', '.png', '.bmp', '.pdf')
